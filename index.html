@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyber Insurance Readiness &amp; M365 Evidence Kit — ClearOps HQ</title>
+<meta name="description" content="Stop guessing on cyber insurance renewals. 40-point underwriter readiness tracker, NIST 800-61 Incident Response Playbook, and read-only M365 PowerShell audit scripts." />
+<style>
+  :root {
+    --bg: #0b1017;
+    --card: #121924;
+    --card2: #182232;
+    --border: #253348;
+    --text: #eef3fa;
+    --muted: #94a5bc;
+    --accent: #38bdf8;
+    --ok: #22c55e;
+    --warn: #f59e0b;
+    --danger: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+  body { background: var(--bg); color: var(--text); line-height: 1.6; }
+  .nav {
+    max-width: 1120px; margin: 0 auto; padding: 18px 20px;
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .logo { font-size: 16px; font-weight: 800; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+  .nav-links { display: flex; gap: 14px; align-items: center; font-size: 13px; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+  .nav-links a:hover { color: #fff; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 16px 20px 64px; }
+
+  .hero { text-align: center; padding: 34px 0 36px; max-width: 820px; margin: 0 auto; }
+  .eyebrow {
+    display: inline-block; padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: rgba(56,189,248,.12); border: 1px solid rgba(56,189,248,.3); color: #7dd3fc; margin-bottom: 14px;
+  }
+  h1 { font-size: clamp(28px, 4.3vw, 44px); font-weight: 800; letter-spacing: -.025em; line-height: 1.15; margin-bottom: 14px; }
+  .hero p { font-size: 16px; color: var(--muted); margin-bottom: 24px; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    border: none; border-radius: 10px; padding: 13px 22px; font-size: 14px; font-weight: 700; cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary { background: var(--accent); color: #071521; }
+  .btn-secondary { background: var(--card2); color: #fff; border: 1px solid var(--border); }
+  .btn:hover { filter: brightness(1.08); }
+
+  .grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 20px; margin-top: 26px; }
+  @media (max-width: 880px) { .grid-2 { grid-template-columns: 1fr; } }
+  .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+  .box h2 { font-size: 19px; margin-bottom: 6px; }
+  .box .sub { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+
+  .check-item {
+    display: flex; align-items: flex-start; gap: 12px; padding: 11px 12px; border-radius: 10px;
+    background: var(--card2); border: 1px solid var(--border); margin-bottom: 9px; cursor: pointer;
+  }
+  .check-item input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; flex-shrink: 0; }
+  .check-item strong { font-size: 13.5px; display: block; }
+  .check-item span { font-size: 12px; color: var(--muted); }
+
+  .score-box {
+    margin-top: 16px; padding: 16px; border-radius: 12px; background: #0e1726; border: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  .score-num { font-size: 28px; font-weight: 800; }
+
+  .form-group { margin-bottom: 12px; }
+  .form-group input, .form-group select {
+    width: 100%; background: var(--card2); border: 1px solid var(--border); color: #fff;
+    padding: 11px 13px; border-radius: 10px; font-size: 13.5px;
+  }
+  .pricing { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 32px; }
+  .p-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; }
+  .p-card.featured { border-color: var(--accent); background: linear-gradient(180deg, #132033 0%, #121924 100%); }
+  .price { font-size: 32px; font-weight: 800; margin: 10px 0 6px; }
+  .price small { font-size: 14px; color: var(--muted); font-weight: 500; text-decoration: line-through; margin-left: 6px; }
+  .p-list { list-style: none; margin: 14px 0 20px; font-size: 13.5px; color: #cbd5e1; }
+  .p-list li { margin-bottom: 8px; padding-left: 20px; position: relative; }
+  .p-list li::before { content: "✓"; color: var(--ok); position: absolute; left: 0; font-weight: 800; }
+
+  .code-note {
+    margin-top: 28px; background: #0a0f18; border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+  }
+  .legal-footer {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--border);
+    font-size: 12px; color: var(--muted); line-height: 1.65;
+  }
+  .legal-footer strong { color: #cbd5e1; }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="logo" href="https://clearops-hq.github.io/">🛡️ ClearOps HQ</a>
+  <div class="nav-links">
+    <a href="#test">60s Risk Check</a>
+    <a href="#free-checklist">Free 20-Point Checklist</a>
+    <a href="#pricing">Full Kit ($69 Early Bird)</a>
+    <a href="https://clearops-hq.github.io/cleanhar/">CleanHAR Tool</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">ALIGNED WITH CIS CONTROLS v8 · NIST SP 800-61 · COALITION / CHUBB / TRAVELERS</div>
+    <h1>Stop Checking "Yes" Without Proof on Cyber Insurance Renewals</h1>
+    <p>A turnkey operational readiness kit for small MSPs and solo IT managers: 40-point underwriter evidence tracker, customizable Incident Response &amp; Offboarding playbooks, and read-only M365 PowerShell audit scripts.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#free-checklist">⬇ Get Free 20-Point "Gotcha" Checklist (CSV)</a>
+      <a class="btn btn-secondary" href="https://github.com/clearops-hq/cyber-insurance-kit/blob/main/scripts/Check_MFA_Audit_Demo.ps1" target="_blank" rel="noopener">⚙️ Inspect Free Read-Only MFA Script</a>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MINI-CHECK + FREE LEAD MAGNET -->
+  <section id="test" class="grid-2">
+    <div class="box">
+      <h2>60-Second Claim-Denial Risk Check</h2>
+      <p class="sub">Check the controls you have <strong>hard technical proof</strong> for right now (not just verbal "yes"):</p>
+
+      <label class="check-item"><input type="checkbox" class="rc" onchange="calcRisk()" checked /><div><strong>100% M365/Email MFA (including legacy service &amp; admin accounts)</strong><span>Proof: Entra ID MFA registration CSV export</span></div></label>
+      <label class="check-item"><input type="checkbox" class="rc" onchange="calcRisk()" checked /><div><strong>Zero exposed RDP (3389) + MFA on all VPN / Remote Access</strong><span>Proof: Firewall NAT rules &amp; VPN policy screenshot</span></div></label>
+      <label class="check-item"><input type="checkbox" class="rc" onchange="calcRisk()" /><div><strong>Privileged Admin accounts separated from daily email accounts</strong><span>Proof: AD Domain Admins &amp; Entra Global Admins audit export</span></div></label>
+      <label class="check-item"><input type="checkbox" class="rc" onchange="calcRisk()" /><div><strong>Immutable / offline backups boot-tested within last 90 days</strong><span>Proof: Signed Restore Test Log + immutability lock screenshot</span></div></label>
+      <label class="check-item"><input type="checkbox" class="rc" onchange="calcRisk()" checked /><div><strong>Behavioral EDR deployed across 100% of endpoints &amp; servers</strong><span>Proof: EDR device count cross-checked against Active Directory</span></div></label>
+      <label class="check-item"><input type="checkbox" class="rc" onchange="calcRisk()" /><div><strong>Written Incident Response Plan with Carrier 24/7 Breach Hotline</strong><span>Proof: Customized NIST 800-61 IRP signed by leadership</span></div></label>
+
+      <div class="score-box">
+        <div>
+          <div style="font-size:11px; text-transform:uppercase; color:var(--muted); font-weight:700;">Underwriter Evidence Score</div>
+          <div class="score-num" id="riskScore" style="color:var(--warn)">50% (3/6)</div>
+        </div>
+        <div id="riskMsg" style="font-size:13px; max-width:300px; color:#fde68a;">
+          ⚠️ 3 high-risk attestation gaps detected. Grab the free 20-point checklist to close them before signing renewal.
+        </div>
+      </div>
+    </div>
+
+    <!-- FREE CHECKLIST + WAITLIST FORM -->
+    <div class="box" id="free-checklist">
+      <h2>Download Free 20-Point "Gotcha" Checklist</h2>
+      <p class="sub">Instant Excel/Google Sheets CSV mapping the 20 most common claim-denial traps + exact evidence underwriters ask for. Plus get 45% off Early Bird access to the full PowerShell &amp; Playbook Kit.</p>
+
+      <form id="kitForm" onsubmit="submitKitForm(event)">
+        <div class="form-group">
+          <input type="email" id="kEmail" required placeholder="Work email (e.g. it@company.com)" />
+        </div>
+        <div class="form-group">
+          <select id="kRole">
+            <option value="Solo IT / Sysadmin">I'm a Solo IT Manager / Sysadmin</option>
+            <option value="Small MSP">I run / work at an MSP (multi-client)</option>
+            <option value="SMB Owner / Ops">I'm a Business Owner / Ops Lead</option>
+            <option value="Security / GRC">Security / Compliance / GRC</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <input type="text" id="kPain" placeholder="Optional: hardest renewal question you faced this year?" />
+        </div>
+        <label style="display:flex; gap:8px; align-items:flex-start; font-size:11.5px; color:var(--muted); margin-bottom:14px;">
+          <input type="checkbox" required style="width:auto; margin-top:2px;" />
+          <span>I understand this checklist is an informational IT readiness template provided "AS IS" and is NOT legal, regulatory, or insurance advice.</span>
+        </label>
+        <div id="kStatus" style="font-size:13px; margin-bottom:10px; display:none;"></div>
+        <button type="submit" id="kBtn" class="btn btn-primary" style="width:100%; justify-content:center;">⬇ Unlock &amp; Download Free 20-Point CSV</button>
+      </form>
+
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border); font-size:12px; color:var(--muted);">
+        Zero spam. CSV downloads directly from your browser the instant you submit.
+      </div>
+    </div>
+  </section>
+
+  <!-- FULL KIT PRICING (EARLY ACCESS) -->
+  <section id="pricing" class="pricing">
+    <div class="p-card">
+      <div>
+        <span style="font-size:11px; font-weight:800; color:var(--accent); text-transform:uppercase;">Solo IT / Internal Team</span>
+        <div class="price">$69 <small>$129</small></div>
+        <p style="font-size:13px; color:var(--muted);">One-time payment · Single-organization internal license · Early Bird launch pricing</p>
+        <ul class="p-list">
+          <li>40-Point Underwriter Readiness Tracker (Excel + Google Sheets)</li>
+          <li>3 Read-Only Microsoft Graph / AD PowerShell Audit Scripts (MFA, Privileged Admins, Stale Accounts)</li>
+          <li>First-Hour Incident Response Plan Template (NIST 800-61 aligned)</li>
+          <li>12-Step M365/AD Offboarding SOP + Evidence Folder Structure</li>
+          <li>Backup Restore Test Log &amp; Wire-Transfer Dual-Verification Policy</li>
+        </ul>
+      </div>
+      <a class="btn btn-secondary" style="justify-content:center;" href="#free-checklist">Reserve $69 Early Bird Spot →</a>
+    </div>
+
+    <div class="p-card featured">
+      <div>
+        <span style="font-size:11px; font-weight:800; color:var(--ok); text-transform:uppercase;">MSP &amp; vCIO Commercial License</span>
+        <div class="price">$149 <small>$249</small></div>
+        <p style="font-size:13px; color:var(--muted);">One-time payment · Use across unlimited MSP clients · Turn renewals into a billable assessment</p>
+        <ul class="p-list">
+          <li>Everything in the Solo IT Kit</li>
+          <li>White-Label Client Readiness Report Template (deliver as a $500-$1,500 billable MSP audit)</li>
+          <li>Client Liability Disclaimer &amp; "We Cannot Attest Without Evidence" Email Scripts</li>
+          <li>Multi-Tenant Read-Only PowerShell Evidence Exporters</li>
+          <li>Lifetime updates for 2026-2027 carrier questionnaire shifts</li>
+        </ul>
+      </div>
+      <a class="btn btn-primary" style="justify-content:center;" href="#free-checklist">Reserve $149 MSP Early Bird Spot →</a>
+    </div>
+  </section>
+
+  <section class="code-note">
+    <div>
+      <strong style="font-size:15px;">🔒 100% Read-Only &amp; Zero-Data Architecture</strong>
+      <p style="font-size:13px; color:var(--muted); margin-top:3px;">Every script uses strict read-only Microsoft Graph scopes (<code>Read.All</code>) and runs locally on your workstation. Zero telemetry, zero cloud agents, zero credentials ever sent to ClearOps HQ.</p>
+    </div>
+    <a class="btn btn-secondary" href="https://github.com/clearops-hq/cyber-insurance-kit" target="_blank" rel="noopener">View Free Scripts on GitHub</a>
+  </section>
+
+  <footer class="legal-footer">
+    <p style="margin-bottom:8px;">
+      <strong>IMPORTANT LEGAL &amp; COMPLIANCE DISCLAIMER:</strong> All spreadsheets, checklists, templates, and scripts provided by <strong>ClearOps HQ</strong> are strictly for general informational, educational, and internal IT organizational purposes only. We are not a law firm, licensed insurance broker, underwriter, or certified cybersecurity auditor. Nothing in this kit constitutes legal, regulatory, or insurance advice, nor does it guarantee policy approval or claim payout. Always validate answers with your licensed insurance broker and qualified counsel.
+    </p>
+    <p style="margin-bottom:8px;">
+      <strong>WARRANTY DISCLAIMER &amp; LIMITATION OF LIABILITY ("AS IS"):</strong> THIS KIT AND ALL INCLUDED SCRIPTS ARE PROVIDED "AS IS" AND "WITH ALL FAULTS," WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL CLEAROPS HQ BE LIABLE FOR DENIED INSURANCE CLAIMS, REGULATORY FINES, DATA LOSS, OR CONSEQUENTIAL DAMAGES. TOTAL AGGREGATE LIABILITY SHALL NOT EXCEED THE AMOUNT PAID FOR THE PRODUCT.
+    </p>
+    <p>
+      <strong>TRADEMARK NOTICE:</strong> Independent toolkit by ClearOps HQ. Not affiliated with or endorsed by Microsoft Corporation, Coalition, Chubb, Travelers, NIST, CIS, or Google LLC.
+    </p>
+  </footer>
+</main>
+
+<script>
+function calcRisk() {
+  const boxes = [...document.querySelectorAll('.rc')];
+  const ok = boxes.filter(b => b.checked).length;
+  const gaps = boxes.length - ok;
+  const pct = Math.round((ok / boxes.length) * 100);
+  const el = document.getElementById('riskScore');
+  const msg = document.getElementById('riskMsg');
+  el.textContent = `${pct}% (${ok}/${boxes.length})`;
+  if (gaps === 0) {
+    el.style.color = '#22c55e';
+    msg.style.color = '#86efac';
+    msg.textContent = '✅ Core 6 evidence areas covered! Download the full 20-point checklist to verify the remaining 14 underwriter checks.';
+  } else if (gaps <= 2) {
+    el.style.color = '#f59e0b';
+    msg.style.color = '#fde68a';
+    msg.textContent = `⚠️ ${gaps} attestation gap(s) found. Verify evidence before signing your renewal application.`;
+  } else {
+    el.style.color = '#ef4444';
+    msg.style.color = '#fca5a5';
+    msg.textContent = `🚨 ${gaps} high-risk claim-denial gaps detected! Grab the free 20-point checklist below to remediate before renewal.`;
+  }
+}
+
+async function submitKitForm(e) {
+  e.preventDefault();
+  const btn = document.getElementById('kBtn');
+  const st = document.getElementById('kStatus');
+  const email = document.getElementById('kEmail').value.trim();
+  const role = document.getElementById('kRole').value;
+  const pain = document.getElementById('kPain').value.trim();
+
+  btn.disabled = true;
+  btn.textContent = "Unlocking checklist...";
+  st.style.display = "none";
+
+  try {
+    const res = await fetch("https://formspree.io/f/mljnjlao", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({
+        email,
+        role,
+        pain_point: pain || "(not provided)",
+        agreed_terms: "Yes (Click-Wrap AS-IS)",
+        source: "Cyber Insurance Readiness Kit — Free 20-Point CSV",
+        _subject: "New Cyber Insurance Kit Lead (" + role + ")"
+      })
+    });
+    if (!res.ok) throw new Error("Submit error");
+
+    st.style.display = "block";
+    st.style.color = "#86efac";
+    st.innerHTML = `✅ Unlocked! Your CSV download started automatically. (Or <a href="2026_Cyber_Insurance_20Point_Gotcha_Checklist.csv" download style="color:#7dd3fc;">click here to download directly</a>.)`;
+    btn.textContent = "Checklist Downloaded!";
+
+    const a = document.createElement('a');
+    a.href = "2026_Cyber_Insurance_20Point_Gotcha_Checklist.csv";
+    a.download = "2026_Cyber_Insurance_20Point_Gotcha_Checklist.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  } catch {
+    st.style.display = "block";
+    st.style.color = "#f87171";
+    st.textContent = "⚠️ Network issue submitting form — please try again.";
+    btn.disabled = false;
+    btn.textContent = "⬇ Unlock & Download Free 20-Point CSV";
+  }
+}
+</script>
+</body>
+</html>
