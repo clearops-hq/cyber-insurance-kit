@@ -1,6 +1,6 @@
 # Cyber Insurance Readiness & M365 Evidence Kit (Free Resources)
 
-**Live Interactive Tool & Free 20-Point Checklist:** https://clearops-hq.github.io/cyber-insurance-kit/  
+**Live Interactive Tool & Free 20-Point Checklist:** https://clearopstools.com/cyber-insurance-kit/  
 **Full v1.0 Kit (40-Point Tracker + 3 Read-Only Scripts + 4 SOPs):** https://clearopshq.gumroad.com/l/cyber-insurance-kit  
 **Free 20-Point Checklist on Gumroad ($0+):** https://clearopshq.gumroad.com/l/cyber-insurance-checklist
 
